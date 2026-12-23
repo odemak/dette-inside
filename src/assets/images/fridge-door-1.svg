@@ -1,0 +1,32 @@
+<svg width="272" height="368" viewBox="0 0 272 368" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="FRIDGE">
+<g id="fridge-door-1">
+<g id="door-1">
+<g id="glass">
+<path id="base" d="M192 283L119 288V48.9995L192 75.9995V283Z" fill="white" fill-opacity="0.25"/>
+<path id="flare-2" d="M192 150.999L119 61.9993V69.9993L192 158.999V150.999Z" fill="white" fill-opacity="0.15"/>
+<path id="flare-1" d="M192 164.999L119 76.9993V109.999L192 195.999V164.999Z" fill="white" fill-opacity="0.1"/>
+</g>
+<g id="side">
+<path id="side-border" d="M113 31H118V293.5V343H109C102.373 343 97 337.627 97 331V47C97 38.1634 104.163 31 113 31Z" fill="#073061"/>
+<path id="side-main" d="M115 30.9998H120V293.5V343H111C104.373 343 99 337.627 99 331V46.9998C99 38.1632 106.163 30.9998 115 30.9998Z" fill="#2C7BBC"/>
+</g>
+<g id="face" filter="url(#filter0_i_622_345)">
+<path d="M108 42.4438C108 34.0302 116.434 28.2284 124.291 31.2368L217.86 67.063C220.956 68.2482 223 71.2201 223 74.5347V322.851C223 325.826 220.819 328.353 217.876 328.788L119.46 343.309C113.421 344.2 108 339.52 108 333.416V42.4438ZM126.297 54.8159C123.701 53.9261 121 55.8548 121 58.5991V281.764C121 284.063 122.933 285.889 125.229 285.758L187.229 282.215C189.345 282.094 191 280.342 191 278.221V79.8569C191 78.1478 189.914 76.6271 188.297 76.0728L126.297 54.8159Z" fill="#4CAEE9"/>
+</g>
+<path id="progress" d="M212.345 85.0517L206.345 82.9088C203.74 81.9785 201 83.9097 201 86.6758V276.704C201 279.025 202.97 280.859 205.285 280.694L211.285 280.265C213.378 280.116 215 278.374 215 276.275V88.8186C215 87.1282 213.937 85.6202 212.345 85.0517Z" fill="#2B70AD"/>
+</g>
+</g>
+</g>
+<defs>
+<filter id="filter0_i_622_345" x="108" y="30.4321" width="115" height="312.986" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dx="2"/>
+<feComposite in2="hardAlpha" operator="arithmetic" k2="-1" k3="1"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.623529 0 0 0 0 0.854902 0 0 0 0 0.996078 0 0 0 1 0"/>
+<feBlend mode="normal" in2="shape" result="effect1_innerShadow_622_345"/>
+</filter>
+</defs>
+</svg>

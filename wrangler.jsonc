@@ -1,0 +1,21 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "dette-inside",
+  "main": "server/worker.ts",
+  "compatibility_date": "2026-12-01",
+  "send_metrics": false,
+  // The game itself; the Worker only gets the paths that are not files.
+  "assets": { "directory": "dist" },
+  "d1_databases": [
+    {
+      "binding": "STATS",
+      "database_name": "dette-inside-stats",
+      // Replaced by the real one when the database is created, in the EU:
+      // `wrangler d1 create dette-inside-stats --jurisdiction=eu`.
+      "database_id": "not-created-yet",
+    },
+  ],
+  "ratelimits": [
+    { "name": "STATS_LIMIT", "namespace_id": "1", "simple": { "limit": 30, "period": 60 } },
+  ],
+}

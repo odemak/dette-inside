@@ -1,0 +1,31 @@
+<svg width="272" height="368" viewBox="0 0 272 368" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="FRIDGE">
+<g id="fridge-door-4">
+<g id="door-4">
+<g id="glass">
+<path id="base" d="M221 285L243 291V25.0002L221 70.0001V285Z" fill="white" fill-opacity="0.25"/>
+<path id="flare-2" d="M221 153L243 39.0005V49.0005L221 162V153Z" fill="white" fill-opacity="0.15"/>
+<path id="flare-1" d="M221 167L243 56.0005V92.0005L221 199V167Z" fill="white" fill-opacity="0.1"/>
+</g>
+<g id="side">
+<path id="side-border" d="M250 17L241 17V295.377V348H250C254.418 348 258 344.418 258 340V25C258 20.5818 254.418 17.0001 250 17Z" fill="#073061"/>
+<path id="side-main" d="M250 17.0002H241L241 295.377L241 348H250C254.418 348 258 344.419 258 340L258 25.0002C258 20.582 254.418 17.0002 250 17.0002Z" fill="#2C7BBC"/>
+</g>
+<g id="face" filter="url(#filter0_i_622_345)">
+<path d="M245 20.9255C245 16.6512 239.196 15.3555 237.379 19.2244L214.759 67.3845C214.259 68.4485 214 69.6095 214 70.7849L213.999 325.131C213.999 326.945 214.82 328.662 216.232 329.802L238.488 347.75C241.105 349.86 245 347.997 245 344.635V20.9255ZM237.211 40.5857C238.154 38.6974 241 39.3684 241 41.4792V286.405C241 287.717 239.759 288.674 238.49 288.34L223.507 284.393C222.629 284.162 222.017 283.367 222.017 282.459V71.4724C222.017 71.1622 222.089 70.8554 222.228 70.5779L237.211 40.5857Z" fill="#4CAEE9"/>
+</g>
+</g>
+</g>
+</g>
+<defs>
+<filter id="filter0_i_622_345" x="213.999" y="16.9197" width="31.001" height="331.724" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dx="1"/>
+<feComposite in2="hardAlpha" operator="arithmetic" k2="-1" k3="1"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.623529 0 0 0 0 0.854902 0 0 0 0 0.996078 0 0 0 1 0"/>
+<feBlend mode="normal" in2="shape" result="effect1_innerShadow_622_345"/>
+</filter>
+</defs>
+</svg>

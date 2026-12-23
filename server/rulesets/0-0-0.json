@@ -1,0 +1,62 @@
+{
+  "version": "0.0.0",
+  "debt": {
+    "values": [1, 2, 3, 4, 5, 6, 7, 8, 9],
+    "distribution": [
+      { "fromTurn": 1, "weights": [45, 35, 20, 0, 0, 0, 0, 0, 0] },
+      { "fromTurn": 2, "weights": [30, 26, 20, 14, 10, 0, 0, 0, 0] },
+      { "fromTurn": 5, "weights": [22, 19, 16, 13, 10, 8, 6, 4, 2] },
+      { "fromTurn": 10, "weights": [15, 14, 13, 12, 11, 10, 9, 7, 5] },
+      { "fromTurn": 20, "weights": [10, 10, 10, 10, 10, 10, 10, 10, 10] }
+    ],
+    "traits": [
+      { "fromTurn": 1, "rate": 0, "weights": {} },
+      { "fromTurn": 4, "rate": 0.05, "weights": { "urgent": 1, "fragile": 1 } },
+      {
+        "fromTurn": 10,
+        "rate": 0.1,
+        "weights": { "antifreeze": 1, "fireproof": 2, "fragile": 3, "urgent": 3 }
+      },
+      {
+        "fromTurn": 20,
+        "rate": 0.15,
+        "weights": { "antifreeze": 1, "fireproof": 2, "fragile": 3, "urgent": 3 }
+      }
+    ]
+  },
+  "turn": {
+    "debtsDealt": 3,
+    "updateOrder": ["fridge", "fire", "cellar", "deal"],
+    "requiresEmptyDeskToEnd": true
+  },
+  "zones": {
+    "fire": {
+      "capacity": 4,
+      "turnsPerValue": 1
+    },
+    "fridge": {
+      "capacity": 5,
+      "freezeTurns": 8
+    },
+    "ceiling": {
+      "capacity": 4
+    },
+    "cellar": {
+      "capacity": 5,
+      "valueIncreasePerTurn": 1,
+      "maximumValue": 9
+    }
+  },
+  "moves": {
+    "desk": ["fire", "fridge", "ceiling", "cellar"],
+    "cellar": ["fire", "fridge", "ceiling"]
+  },
+  "gameOver": {
+    "condition": "no-available-destination"
+  },
+  "modes": {
+    "express": {
+      "turns": 20
+    }
+  }
+}

@@ -1,0 +1,237 @@
+:root {
+  font-family: system-ui, sans-serif;
+  /* Brand colours, shared with the logo. */
+  --color-blue: #04213b;
+  --color-red: #e33334;
+  --color-white: #e6e9eb;
+  --color-yellow: #ff9d00;
+  /* Keyboard focus ring of every focusable element. */
+  --color-focus: var(--color-yellow);
+  /* Brand typefaces: numbers and letters. */
+  --font-numbers: 'Passion One', sans-serif;
+  --font-letters: 'Londrina Solid', sans-serif;
+  /* Interface sizes, for phones; the three breakpoints below raise them. */
+  --font-size-title: 22px;
+  --font-size-subtitle: 16px;
+  --font-size-text: 14px;
+  --button-small: 14px;
+  --button-medium: 16px;
+  --button-large: 20px;
+  --shell-to-play-duration: 2800ms;
+  --shell-to-play-palace-easing: cubic-bezier(0.5, 0, 0.5, 1);
+  --shell-to-play-easing: cubic-bezier(0.3, 0.15, 0.15, 1);
+  --shell-to-play-end-delay: 280ms;
+  --shell-to-play-initial-scale: 0.06;
+  --shell-to-play-initial-top: 184px;
+  /* Smallest viewport the app is laid out for: a small phone held landscape,
+     browser bars included. Below it, the page scrolls instead of shrinking. */
+  --app-min-width: 640px;
+  --app-min-height: 280px;
+  /*
+   * The scene's widest ratio: its 1120-wide canvas over its 512-high safe
+   * zone (`SAFE_ZONE` in `canvas-layout.ts`), wide enough for phones (~2.17:1).
+   */
+  --app-max-ratio: 2.1875;
+  /* The screen's notch and home indicator areas (`viewport-fit=cover`), for the layers on the edges. */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+}
+
+/*
+ * `min-width` keeps a narrow window from getting sizes too large for it: the
+ * top-row HUD needs 800px, and the app's frame is never taller than wide.
+ */
+@media (min-height: 615px) and (min-width: 800px) {
+  :root {
+    --font-size-title: 32px;
+    --font-size-subtitle: 22px;
+    --font-size-text: 18px;
+    --button-small: 16px;
+    --button-medium: 20px;
+    --button-large: 24px;
+  }
+}
+
+@media (min-height: 950px) and (min-width: 950px) {
+  :root {
+    --font-size-title: 38px;
+    --font-size-subtitle: 26px;
+    --font-size-text: 20px;
+  }
+}
+
+@media (min-height: 1300px) and (min-width: 1300px) {
+  :root {
+    --font-size-title: 46px;
+    --font-size-subtitle: 34px;
+    --font-size-text: 24px;
+    --button-small: 20px;
+    --button-medium: 24px;
+    --button-large: 28px;
+  }
+}
+
+/*
+ * A game, not a document: no rubber-band bounce, and no zoom of the whole page
+ * (the scene has its own, `scene-zoom.ts`).
+ */
+html {
+  overscroll-behavior: none;
+  touch-action: pan-x pan-y;
+}
+
+/* Black where the app frame stops: beside it on very wide screens, above and below on tall ones. */
+body {
+  margin: 0;
+  background: #000;
+}
+
+/*
+ * Pinned to the visible area, which the frame measures (`cqw`, `cqh`): Safari's
+ * bars, tabs included, never leave a page to scroll. Centres the frame; `safe`
+ * keeps one larger than the viewport scrollable from its start.
+ */
+#app {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-content: safe center;
+  overflow: auto;
+  overscroll-behavior: none;
+  container-type: size;
+}
+
+/*
+ * The app's frame: the viewport, between the scene's tallest ratio (1:1) and
+ * its widest (`--app-max-ratio`). Layout
+ * containment makes it the containing block of every fixed layer (toolbar,
+ * HUD, dialogs), so they all stay inside it.
+ */
+.app-frame {
+  --app-width: max(100cqw, var(--app-min-width));
+  --app-height: min(max(100cqh, var(--app-min-height)), var(--app-width));
+
+  position: relative;
+  width: min(var(--app-width), var(--app-max-ratio) * var(--app-height));
+  height: var(--app-height);
+  overflow: hidden;
+  contain: layout;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+img {
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+.app-toolbar {
+  position: fixed;
+  top: calc(0.75rem + var(--safe-top));
+  right: 0.75rem;
+  z-index: 1;
+  display: flex;
+  gap: 8px;
+}
+
+.audio-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 280px;
+  padding: 16px;
+  border-radius: 16px;
+  background: white;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 30%);
+}
+
+/* Each screen is its own stacking context, under the toolbar and dialogs. */
+.shell,
+.play-screen {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  padding: 48px;
+  background: rgb(0 0 0 / 50%);
+}
+
+.modal {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-height: 100%;
+  padding: 24px;
+  overflow: auto;
+  /* Keeps a focused field above the sticky footer (`ModalHost.svelte`). */
+  scroll-padding-bottom: 72px;
+  border-radius: 16px;
+  background: white;
+  box-shadow: 0 16px 48px rgb(0 0 0 / 35%);
+  color: var(--color-blue);
+  font-family: var(--font-letters);
+  font-size: var(--font-size-text);
+}
+
+.modal--large {
+  width: min(100%, 960px);
+  height: 100%;
+}
+
+.modal--small {
+  width: min(100%, 28rem);
+}
+
+.modal section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.modal :is(h2, h3, p) {
+  margin: 0;
+}
+
+.modal :is(h2, h3) {
+  text-transform: uppercase;
+}
+
+.modal h2 {
+  font-size: var(--font-size-title);
+}
+
+.modal h3 {
+  font-size: var(--font-size-subtitle);
+}
+
+.modal input:not([type='range'], [type='checkbox']) {
+  box-sizing: border-box;
+  height: 32px;
+  padding: 0 8px;
+  border: 2px solid var(--color-blue);
+  border-radius: 6px;
+  color: var(--color-blue);
+}
+
+.modal-tabs {
+  display: flex;
+  gap: 8px;
+}

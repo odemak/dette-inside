@@ -44,8 +44,9 @@
   function onKeyDown(event: KeyboardEvent) {
     unlockAudio()
     playState.isUsingKeyboard = true
-    if (event.key === 'Escape') handleEscape()
-    else moveDialogFocus(event)
+    if (event.key !== 'Escape') moveDialogFocus(event)
+    // Held down, it leaves fullscreen: it must not open and close the menu meanwhile.
+    else if (!event.repeat) handleEscape()
   }
 
   function onPointerDown() {
@@ -77,6 +78,8 @@
    */
   function onClick(event: MouseEvent) {
     lastClickAt = event.timeStamp
+    // Safari may only start audio once the finger is lifted, after `pointerdown`.
+    unlockAudio()
     if (!(event.target instanceof Element)) return
     const button = event.target.closest('button')
     if (!button || button.disabled) return

@@ -24,7 +24,8 @@ function offlineFiles(): Plugin {
         contents.set(path, output.type === 'chunk' ? output.code : output.source)
       }
       for (const entry of readdirSync('public', { recursive: true, withFileTypes: true })) {
-        if (!entry.isFile() || entry.name.startsWith('.')) continue
+        // `_headers` is Cloudflare's configuration, never served.
+        if (!entry.isFile() || entry.name.startsWith('.') || entry.name === '_headers') continue
         const file = `${entry.parentPath}/${entry.name}`
         contents.set(file.slice('public'.length), readFileSync(file))
       }

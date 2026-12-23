@@ -46,8 +46,7 @@ async function loadPage(request: Request): Promise<Response> {
   const network = fetch(request)
   const timeout = new Promise<undefined>((resolve) => setTimeout(resolve, networkTimeout))
   const response = await Promise.race([network, timeout]).catch(() => undefined)
-  // A redirect is for the browser to follow, e.g. to the sign-in page of a protected preview.
-  if (response?.ok || response?.type === 'opaqueredirect') return response
+  if (response?.ok) return response
   return (await copyOf('/')) ?? network
 }
 

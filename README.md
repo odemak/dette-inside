@@ -42,4 +42,10 @@ Generated sources (`src/generated/`) are rebuilt automatically before `dev`,
 | [Rulesets and saves](docs/rulesets-and-saves.md) | Game definitions, versioning, save format, validation.   |
 | [Game client](docs/game-client.md)               | Run, scene, director and animations.                     |
 | [Contributing](docs/contributing.md)             | Workflow, conventions and step-by-step recipes.          |
-| [Development](docs/development.md)               | CLI, debug logs and local tooling.                       |
+| [Development](docs/development.md)               | CLI, debug logs, local tooling and deployment.           |
+
+## License
+
+The code is under the [GNU AGPL v3](LICENSE). The game's name, logo and images are
+not: all rights reserved. The sounds (`src/assets/audio/`) and the fonts keep the
+licenses of their own authors.

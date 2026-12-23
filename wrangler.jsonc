@@ -4,9 +4,12 @@
   "main": "server/worker.ts",
   "compatibility_date": "2026-12-01",
   "send_metrics": false,
-  // Only the game's own domain serves it: these other addresses would skip its protection.
+  // The game has one address; Cloudflare's own ones for it stay off.
+  "routes": [{ "pattern": "dette-inside.com", "custom_domain": true }],
   "workers_dev": false,
   "preview_urls": false,
+  // On by default, these logs would keep details about each visitor.
+  "observability": { "enabled": false },
   // The game itself; the Worker only gets the paths that are not files.
   "assets": { "directory": "dist" },
   "d1_databases": [

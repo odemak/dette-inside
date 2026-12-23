@@ -23,6 +23,26 @@ player sees; it is not part of `verify` because it takes longer.
 account. To read what was stored:
 `npx wrangler d1 execute dette-inside-stats --local --command "SELECT * FROM events"`.
 
+## Deployment
+
+The game is served at `dette-inside.com` by Cloudflare, which watches the `prod`
+branch of the GitHub repository: merging a pull request from `main` into `prod`
+builds and publishes it, and a failed check keeps the version online. Pushing to
+`main` publishes nothing.
+
+Settings kept in the Cloudflare dashboard (the Worker's Settings → Build):
+
+| Setting        | Value                             |
+| -------------- | --------------------------------- |
+| Branch         | `prod`, preview builds off        |
+| Build command  | `npm run verify && npm run build` |
+| Deploy command | `npx wrangler deploy`             |
+
+The rest is in `wrangler.jsonc` and `public/_headers`. The browser tests do not
+run there: run `npm run test:e2e` before a pull request that changes what the
+player sees. The questions to ask the statistics are in
+`server/stats-queries.sql`.
+
 ## Debug logs
 
 Development builds log run, engine, action and director traces in the browser

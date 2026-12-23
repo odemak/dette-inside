@@ -17,7 +17,7 @@ itself.
 ## Rejected alternatives
 
 - dependency-cruiser: more setup than ESLint patterns need here.
-- CI now: added when the beta is deployed.
+- A separate CI: the deployment runs `npm run verify` ([022](022-deployment.md)).
 
 ## Implications
 

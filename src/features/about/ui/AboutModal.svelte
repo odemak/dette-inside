@@ -18,7 +18,13 @@
     bibliothèques libres de droit.
   </p>
   <p>
-    Le code source est disponible ici &lt;ajouter lien&gt; sous licence &lt;ajouter licence&gt;.
+    Le code source est disponible <a
+      href="https://github.com/odemak/dette-inside"
+      target="_blank"
+      rel="noopener"
+    >
+      sur GitHub
+    </a> sous licence AGPL v3.
   </p>
 </section>
 <section>

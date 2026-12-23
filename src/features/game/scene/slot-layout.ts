@@ -57,13 +57,13 @@ export const fridgeGaugeLayout = { x: 138, y: 10, width: 28, height: 200 }
  * Anchor of the flat zones' name headers, in canvas units: horizontally
  * centred on the zone's slots, above them (below for the ceiling, whose ropes
  * come from the top), on a light part of the room so the grey-brown text
- * reads (the fire's on the mantelpiece, just above the arch). Measured from the rendered slot
+ * reads (the fire's on the wall, just above the mantelpiece). Measured from the rendered slot
  * bounds. The fridge and cellar headers sit inside their zone instead, to
  * follow its perspective.
  */
 export const flatZoneHeaderLayouts = {
   ceiling: { x: 560, y: 224, side: 'below' },
-  fire: { x: 560, y: 321, side: 'above' },
+  fire: { x: 560, y: 279, side: 'above' },
   desk: { x: 560, y: 553, side: 'above' },
 } as const satisfies Partial<Record<ZoneId, { x: number; y: number; side: 'above' | 'below' }>>
 

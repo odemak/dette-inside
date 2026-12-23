@@ -16,9 +16,8 @@
     {
       "binding": "STATS",
       "database_name": "dette-inside-stats",
-      // Replaced by the real one when the database is created, in the EU:
-      // `wrangler d1 create dette-inside-stats --jurisdiction=eu`.
-      "database_id": "not-created-yet",
+      // In the EU for good: the place is chosen at creation. Not a secret.
+      "database_id": "0663a39b-aee6-47c8-b8f6-f1c82372ba27",
     },
   ],
   "ratelimits": [
